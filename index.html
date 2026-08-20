@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SOC-in-a-Box</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{background:#0a0e17;color:#fff;font-family:monospace;margin:0;padding:0}
+.topbar{display:flex;justify-content:space-between;background:#020617;padding:15px 20px;border-bottom:1px solid #1e293b}
+.left{width:25%;float:left;padding:15px;box-sizing:border-box}
+.center{width:50%;float:left;padding:15px;box-sizing:border-box}
+.right{width:25%;float:left;padding:15px;box-sizing:border-box}
+.card{background:#151c2c;border:1px solid #1e293b;border-radius:12px;padding:15px;margin:10px 0}
+.blink{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0.3}}
+.live-dot{width:10px;height:10px;background:#10b981;border-radius:50%;display:inline-block;animation:blink 1s infinite}
+.terminal{background:#020617;padding:10px;border-radius:8px;font-size:12px;height:200px;overflow-y:auto}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+<div><span class="live-dot"></span> <strong style="color:#10b981">SYSTEM ONLINE</strong> | <span style="color:#3b82f6">OMEGA SOC-in-a-Box</span></div>
+<div style="color:#94a3b8">v115.9 | 22:51:02</div>
+</div>
+
+<!-- LEFT PANEL -->
+<div class="left">
+<div class="card">
+<h3>KEY Secrets Sprawl</h3>
+<div style="font-size:2em;color:#f59e0b">20</div>
+<small style="color:#94a3b8">Keys/Tokens Detected</small>
+<div style="margin-top:10px;color:#10b981">OK Revoke Status: READY</div>
+</div>
+<div class="card">
+<h3>LIST Active Playbook</h3>
+<div style="color:#3b82f6">CSA Key Sprawl Playbook</div>
+<small style="color:#10b981">● RUNNING</small>
+<div style="margin-top:8px;font-size:12px;color:#94a3b8">Phase: Discovery to Consolidation</div>
+</div>
+<div class="card">
+<h3>CHART Metrics</h3>
+<div>Secrets: <strong>20</strong></div>
+<div>IOC: <strong>3</strong></div>
+<div>APT: <strong>6</strong></div>
+</div>
+</div>
+
+<!-- CENTER PANEL -->
+<div class="center">
+<div class="card">
+<h3>GRAPH Activity</h3>
+<canvas id="mainChart"></canvas>
+</div>
+<div class="card" style="background:#020617;border:1px solid #3b82f6">
+<h3>AI Strategic Analysis</h3>
+<div class="terminal">
+$ AI_SCAN_INITIATED<br>
+$ ANALYZING 20 SECRETS...<br>
+$ THREAT_LEVEL: ELEVATED<br>
+$ RECOMMEND: Revoke high entropy keys<br>
+$ CSA_PLAYBOOK: ACTIVE<br>
+$ STATUS: DEFENSE_OPERATIONAL
+</div>
+</div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right">
+<div class="card">
+<h3>TARGET APT Watchlist</h3>
+<div style="color:#ef4444;padding:4px">RED Wizard Spider</div><div style="color:#ef4444;padding:4px">RED Lazarus</div><div style="color:#ef4444;padding:4px">RED APT36</div><div style="color:#ef4444;padding:4px">RED APT28</div><div style="color:#ef4444;padding:4px">RED APT32</div><div style="color:#ef4444;padding:4px">RED DarkHotel</div>
+</div>
+<div class="card">
+<h3>GLOBE IOC Tracking</h3>
+<div style="color:#ef4444">BLOCKED C2-PRIMARY</div><div style="color:#ef4444">BLOCKED C2-BACKUP</div><div style="color:#ef4444">BLOCKED C2-REGION-ASIA</div>
+</div>
+<div class="card">
+<h3>RADIO Terminal Stream</h3>
+<div class="terminal">
+<div style="color:#10b981;padding:3px">$ DEFENSE ACTIVE</div><div style="color:#10b981;padding:3px">$ Scanning /accountDetails...</div><div style="color:#10b981;padding:3px">$ Detected entropy > 4.5</div><div style="color:#10b981;padding:3px">$ Blocked: C2-PRIMARY</div><div style="color:#10b981;padding:3px">$ IOC database updated</div><div style="color:#10b981;padding:3px">$ CSA Playbook running...</div>
+</div>
+</div>
+</div>
+
+<script>
+new Chart(document.getElementById('mainChart'), {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Detections',
+            data: [20, 15, 12, 8, 5, 3, 1],
+            borderColor: '#3b82f6',
+            tension: 0.4
+        }]
+    }
+});
+</script>
+</body>
+</html>
